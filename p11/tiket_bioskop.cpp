@@ -1,7 +1,5 @@
-// Pemesanan Tiket Bioskop, tahap 1 (kerangka): main sudah lengkap sesuai rancangan, semua fungsi
-// masih pengganti sementara (stub) yang hanya mencetak namanya. Program ini dibangun dan dijalankan:
-// menunya sudah bisa dipakai walau belum mengerjakan apa-apa. Warning unused parameter pada stub
-// adalah ukuran kemajuan: hilang satu per satu ketika fungsi dirinci.
+// Pemesanan Tiket Bioskop, tahap 2: merinci fungsi transaksi secara bertahap.
+// Warning unused parameter pada stub berkurang satu per satu hingga nol.
 #include <iomanip>
 #include <iostream>
 #include <string>
@@ -61,9 +59,13 @@ int main() {
     return 0;
 }
 
-// Pengganti sementara (stub): cukup memberi tahu bahwa ia dipanggil.
+// Mencetak daftar nomor kursi beserta status ketersediaannya (Kosong/Terisi).
 void tampilkanDenah(const int nomor[], const bool terisi[], int jumlah) {
-    cout << "[belum dirinci] tampilkanDenah\n";
+    cout << "\n=== Denah Kursi Bioskop ===\n";
+    for (int i = 0; i < jumlah; i++) {
+        cout << "Kursi " << right << setw(2) << nomor[i]
+             << "  " << (terisi[i] ? "Terisi" : "Kosong") << "\n";
+    }
 }
 
 // Pengganti sementara (stub): cukup memberi tahu bahwa ia dipanggil.
@@ -76,20 +78,38 @@ void batalkanTiket(bool terisi[], string pemesan[], int jumlah) {
     cout << "[belum dirinci] batalkanTiket\n";
 }
 
-// Pengganti sementara (stub): cukup memberi tahu bahwa ia dipanggil.
+// Mencetak daftar kursi terisi beserta total pendapatan sesi.
 void cetakRekap(const bool terisi[], const string pemesan[], int jumlah, int harga) {
-    cout << "[belum dirinci] cetakRekap\n";
+    cout << "\n=== Rekap pendapatan ===\n";
+    int total_terisi = 0;
+    for (int i = 0; i < jumlah; i++) {
+        if (terisi[i]) {
+            cout << "Kursi " << right << setw(2) << i + 1 << " - "
+                 << left << setw(20) << pemesan[i] << " : Rp " << harga << "\n";
+            total_terisi++;
+        }
+    }
+    if (total_terisi == 0) cout << "(Belum ada kursi yang dipesan)\n";
+    cout << "Total kursi terisi: " << total_terisi << "\n";
+    cout << "Total pendapatan: " << total_terisi * harga << "\n";
 }
 
-// Pengganti sementara: membaca tanpa validasi dulu; validasinya dirinci pada tahap berikutnya.
+// Membaca bilangan bulat dalam rentang [bawah, atas] hingga valid.
 int bacaBulat(string label, int bawah, int atas) {
     int n = 0;
     cout << label << ": ";
     cin >> n;
+    while (cin.fail() || n < bawah || n > atas) {
+        cin.clear();
+        cin.ignore(1000, '\n');
+        cout << "Harus bilangan bulat " << bawah << " sampai " << atas << ". Coba lagi: ";
+        cin >> n;
+    }
+    cin.ignore(1000, '\n');
     return n;
 }
 
-// Pengganti sementara (stub): cukup memberi tahu bahwa ia dipanggil.
+// Mencetak rincian bukti pemesanan satu tiket ke layar.
 void cetakTiket(int nomor_kursi, string nama_pemesan, int harga) {
     cout << "[belum dirinci] cetakTiket\n";
 }

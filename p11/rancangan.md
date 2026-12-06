@@ -1,57 +1,58 @@
 # Rancangan Top-Down: Pembelian Tiket Bioskop
 
-Contoh rancangan yang sudah terisi, mengikuti Format Rancangan Top-Down (03_Modul). Rancangan ini
-ditulis SEBELUM kantin_tahap1.cpp dibuat; kode hanya mengikuti apa yang sudah diputuskan di sini.
+Rancangan ini ditulis sebelum `tiket_bioskop.cpp` dibuat; kode hanya mengikuti apa yang sudah diputuskan di sini.
 
 ## 1. Masalah dan pengguna
 
-Petugas Tiket Bioskop melayani pembeli satu persatu:mengecek ketersediaan kursi di denah (1 sampe 15), mencatat pemesanan kuri kosong atas nama pembeli beserta cetak bukti tiketnya, serta membatalkan pesanan jika pembeli batal menonoton. di akhir sesi petugas ingin melihat rekap kusi yang terisi beserta total pendapatan tiket.pengguna: satu petugas loket bioskop, yang menjalankan program di satukomputer melalui terminal (teks).
+Petugas tiket bioskop melayani pembeli satu per satu: mengecek ketersediaan kursi di denah (`1` sampai `15`), mencatat pemesanan kursi kosong atas nama pembeli beserta cetak bukti tiketnya, serta membatalkan pesanan jika pembeli batal menonton. Di akhir sesi petugas ingin melihat rekap kursi yang terisi beserta total pendapatan tiket. Pengguna adalah satu petugas loket bioskop yang menjalankan program di satu komputer melalui terminal (teks).
 
-## 2. Data yang disimpan (larik sejajar, indeks yang sama = satu menu)
+## 2. Data yang disimpan (larik sejajar, indeks yang sama = satu kursi)
 
 | Larik | Tipe | Isi | Berubah selama program? |
 |---|---|---|---|
-| `nama_kursi[MAKS_KURSI]` | `int` | nomor kursi bioskop (1 sampe 15) | tidak (tetap dari awal sampe loket tutup) |
-| `terisi[MAKS_KURSI]` | `bool` | penanda status ketersediaan kursi ( false berarti kosong, treu berarti sudah terisi) | ya, berubah menjadi true saat tiket dipesan, dan kembali menjadi false saat pesanan dibatalkan  |
-| `pemesanan[MAKS_KURSI]` | `string` | Nama pembeli yang memesan kursi pada indeks tersebut | ya, diisi nama pembeli saat memesan tiket, dan dikosongkan ("") kembali saat tiket dibatalkan |
-| `jumlah_kursi` | `int` | jumlah kursi yang dipakai (15 dari kapasitas MAKS_KURSI = 15) dan harga satuan lembar tiket (3500 rupiah) | tidak |
-| `HARGA_TIKET` | `const int` | jumlah kursi yang dipakai (15 dari kapasitas MAKS_KURSI = 15) dan harga satuan lembar tiket (3500 rupiah) | tidak |
+| `nomor_kursi[MAKS_KURSI]` | `int` | Nomor kursi bioskop (`1` sampai `15`) | Tidak (tetap dari awal sampai loket ditutup) |
+| `terisi[MAKS_KURSI]` | `bool` | Penanda status ketersediaan kursi (`false` berarti kosong, `true` berarti sudah terisi) | Ya, berubah menjadi `true` saat tiket dipesan, dan kembali menjadi `false` saat pesanan dibatalkan |
+| `pemesan[MAKS_KURSI]` | `string` | Nama pembeli yang memesan kursi pada indeks tersebut | Ya, diisi nama pembeli saat memesan tiket, dan dikosongkan (`""`) kembali saat tiket dibatalkan |
+| `jumlah_kursi` | `int` | Jumlah kursi yang dipakai (`15` dari kapasitas `MAKS_KURSI = 15`) | Tidak |
+| `HARGA_TIKET` | `const int` | Harga satuan satu lembar tiket (`35000` rupiah) | Tidak |
 
 ## 3. Bagan hierarki
 
-```
+```text
 main
- |- bacaBulat            (tingkat 2, dipakai juga oleh layaniPembeli)
- |- tampilkanMenu        (tingkat 1)
- |- layaniPembeli        (tingkat 1)
- |    |- tampilkanMenu
- |    |- bacaBulat
- |    |- cetakStruk      (tingkat 2)
- |- cetakRekap           (tingkat 1)
-      |- indeksTerlaris  (tingkat 2)
+|- bacaBulat            (tingkat 2, juga dipanggil ulang di dalam pesanTiket dan batalkanTiket)
+|- tampilkanDenah       (tingkat 1)
+|- pesanTiket           (tingkat 1)
+|    |- tampilkanDenah
+|    |- bacaBulat
+|    |- cetakTiket      (tingkat 2)
+|- batalkanTiket        (tingkat 1)
+|    |- bacaBulat
+|- cetakRekap           (tingkat 1)
 ```
 
 ## 4. Tabel fungsi
 
 | Fungsi | Tugas (satu kalimat) | Parameter | Mengembalikan | Tahap |
 |---|---|---|---|---|
-| `main` | Menu utama berulang: lihat menu, layani, rekap, selesai | - | 0 | 1 |
-| `bacaBulat(label, bawah, atas)` | Membaca bilangan bulat dalam rentang sampai sah | label, batas bawah, batas atas | `int` yang sah | 2 |
-| `tampilkanMenu(nama, harga, stok, jumlah)` | Mencetak daftar menu bernomor dengan harga dan stok | empat larik/jumlah, hanya dibaca (`const`) | `void` | 2 |
-| `layaniPembeli(nama, harga, stok, terjual, jumlah)` | Satu pembeli: pilih menu berulang, struk, kurangi stok, tambah terjual | `stok` dan `terjual` diubah (tanpa `const`) | `void` | 3 |
-| `cetakStruk(nama, harga, beli, jumlah)` | Mencetak rincian pembelian dan totalnya | tiga larik `const` dan jumlah | `int` total | 3 |
-| `cetakRekap(nama, harga, terjual, jumlah)` | Mencetak penjualan tiap menu, total, dan terlaris | tiga larik `const` dan jumlah | `void` | 2 |
-| `indeksTerlaris(terjual, jumlah)` | Indeks menu dengan terjual terbanyak | larik `const` dan jumlah | `int` indeks | 2 |
+| `main` | Mengulang menu utama loket (lihat denah, pesan, batalkan, rekap, selesai) | `-` | `0` | 1 |
+| `bacaBulat(label, bawah, atas)` | Membaca bilangan bulat dalam rentang tertentu hingga valid | label serta batas bawah-atas | `int` yang sah | 2 |
+| `tampilkanDenah(nomor, terisi, jumlah)` | Mencetak daftar nomor kursi beserta status ketersediaannya | dua larik serta jumlah, hanya dibaca (`const`) | `void` | 2 |
+| `pesanTiket(nomor, terisi, pemesan, jumlah, harga)` | Memproses pemesanan kursi kosong atas nama pembeli disertai cetak tiket | parameter `terisi` serta `pemesan` diubah (tanpa `const`) | `void` | 3 |
+| `cetakTiket(nomor_kursi, nama_pemesan, harga)` | Mencetak rincian bukti pemesanan satu tiket ke layar | nomor kursi, nama pemesan, harga | `void` | 3 |
+| `batalkanTiket(terisi, pemesan, jumlah)` | Membatalkan pesanan kursi terisi agar kembali kosong | `terisi` serta `pemesan` diubah (tanpa `const`) | `void` | 3 |
+| `cetakRekap(terisi, pemesan, jumlah, harga)` | Mencetak daftar kursi terisi beserta total pendapatan sesi | larik `const`, jumlah, dan harga | `void` | 2 |
 
 ## 5. Rencana tahap
 
-1. Tahap 1 (kerangka): `main` lengkap, semua fungsi stub. Dibangun, dijalankan, menu bisa dipilih.
-2. Tahap 2: `bacaBulat`, `tampilkanMenu`, `cetakRekap`, `indeksTerlaris`. Menu 1 dan 3 sudah benar.
-3. Tahap 3: `layaniPembeli` dan `cetakStruk`. Semua menu bekerja; uji dengan `contoh_masukan.txt`.
+1. **Tahap 1 (kerangka):** `main` lengkap, semua fungsi berupa *stub*, program dibangun lalu dijalankan agar menu dapat dipilih.
+2. **Tahap 2:** merinci `bacaBulat`, `tampilkanDenah`, serta `cetakRekap` sehingga menu 1 dan menu 4 bekerja benar.
+3. **Tahap 3:** merinci `pesanTiket`, `cetakTiket`, serta `batalkanTiket` hingga seluruh menu berfungsi dan diuji menggunakan `contoh_masukan.txt`.
 
 ## 6. Uji yang direncanakan
 
-- Beli 2 Nasi Goreng dan 5 Es Teh: struk 55000, stok Nasi Goreng menjadi 8.
-- Minta 20 Nasi Goreng saat sisa 8: ditolak; beli 8 lalu minta lagi: "habis".
-- Ketik `abc` pada nomor menu: ditolak, tidak ada perulangan tanpa akhir.
-- Rekap: Nasi Goreng 10, Es Teh 5, total 175000, terlaris Nasi Goreng.
+- Memesan kursi kosong (misal kursi nomor 3 atas nama Andi) -> tiket tercetak senilai `35000`, status kursi 3 berubah menjadi terisi.
+- Memesan ulang kursi yang sudah terisi (kursi nomor 3) -> sistem menolak pemesanan.
+- Membatalkan pesanan kursi nomor 3 -> status kursi kembali kosong.
+- Mengetik huruf (`abc`) saat diminta nomor kursi atau pilihan menu -> masukan ditolak tanpa terjadi perulangan tanpa akhir.
+- Membuka rekap pendapatan setelah 2 kursi terisi -> menampilkan daftar pemesan beserta total pendapatan `70000`.
