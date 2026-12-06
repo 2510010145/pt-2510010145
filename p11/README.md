@@ -1,7 +1,7 @@
 # P11 Perancangan Top-Down dan Penyempurnaan Bertahap
 
 Folder kode Pertemuan 11 Pemrograman Terstruktur. Studi kasus: **Pemesanan Tiket Bioskop**, dirancang
-dulu di kertas/dokumen (`rancangan.md`) lalu dibangun dalam tiga tahap. Ketiga tahap dibangun
+dulu di dokumen (`rancangan.md`) lalu dibangun dalam tiga tahap. Ketiga tahap dibangun
 dan dijalankan pada berkas `tiket_bioskop.cpp`; yang berbeda hanya seberapa banyak fungsi yang sudah dirinci.
 
 ## Isi
@@ -19,14 +19,15 @@ dan dijalankan pada berkas `tiket_bioskop.cpp`; yang berbeda hanya seberapa bany
 - **NIM:** 2510010145
 - **Kelas:** 3B BJB
 
-Folder `p11` di repository `pt-NPM` berisi `rancangan.md`, `tiket_bioskop.cpp`, `contoh_masukan.txt`, dan `README.md` ini.
+Folder `p11` di repository `pt-2510010145` berisi `rancangan.md`, `tiket_bioskop.cpp`, `contoh_masukan.txt`, dan `README.md` ini.
 
 ## Deklarasi AI
 
 - **AI yang digunakan:** Gemini
 - **Prompt:**
   1. Meminta pengecekan kesesuaian kode kerangka Tahap 1 (`tiket_bioskop.cpp`) terhadap ketentuan modul Pertemuan 11.
-  2. Meminta umpan balik dan perapian tata tulis pada draf rancangan top-down (`rancangan.md`) serta penyesuaian templat `README.md`.
+  2. Meminta umpan balik dan perapian tata tulis pada draf rancangan top-down (`rancangan.md`).
+  3. Meminta panduan alur logika dan review mandiri atas kode Tahap 2 (`bacaBulat`, `tampilkanDenah`, `cetakRekap`) serta kode Tahap 3 (`pesanTiket`, `batalkanTiket`, `cetakTiket`).
 - **Umpan balik AI:**
-  1. Mengonfirmasi struktur kerangka Tahap 1 (stub, konstanta, dan larik sejajar) serta menunjukkan perlunya memisahkan cabang `case 0:` dari `default:` pada `switch` menu di `main()`.
-  2. Membantu mengecek kelengkapan enam bagian `rancangan.md`, kesesuaian nama variabel dan tipe parameter `const`, serta memastikan deskripsi tugas fungsi ditulis dalam satu kalimat tanpa kata `"dan"`.
+  1. Mengonfirmasi struktur kerangka Tahap 1 (stub, konstanta, dan larik sejajar) serta mengecek kelengkapan enam bagian `rancangan.md` (kesesuaian tipe parameter `const` dan deskripsi satu kalimat tanpa kata `"dan"`).
+  2. Memberikan arahan alur pembersihan buffer `cin.ignore` pada `bacaBulat` agar sinkron dengan `getline`, serta mengecek kesesuaian logika validasi kursi dan perhitungan pendapatan pada Tahap 2 dan Tahap 3.

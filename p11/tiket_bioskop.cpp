@@ -1,5 +1,5 @@
-// Pemesanan Tiket Bioskop, tahap 2: merinci fungsi transaksi secara bertahap.
-// Warning unused parameter pada stub berkurang satu per satu hingga nol.
+// Pemesanan Tiket Bioskop, tahap 3 (selesai): semua fungsi sudah dirinci sesuai rancangan,
+// bebas error dan bebas warning.
 #include <iomanip>
 #include <iostream>
 #include <string>
@@ -68,14 +68,43 @@ void tampilkanDenah(const int nomor[], const bool terisi[], int jumlah) {
     }
 }
 
-// Pengganti sementara (stub): cukup memberi tahu bahwa ia dipanggil.
+// Memproses pemesanan satu kursi kosong atas nama pembeli dan mencetak tiketnya.
 void pesanTiket(const int nomor[], bool terisi[], string pemesan[], int jumlah, int harga) {
-    cout << "[belum dirinci] pesanTiket\n";
+    cout << "\n=== Silahkan memesan tiket ===\n";
+    tampilkanDenah(nomor, terisi, jumlah);
+    int nomor_kursi = bacaBulat("Nomor kursi", 1, jumlah);
+    int i = nomor_kursi - 1;
+
+    if (terisi[i]) {
+        cout << "Kursi " << nomor_kursi << " sedang dipesan.\n";
+    } else {
+        string nama;
+        cout << "Nama pemesan: ";
+        getline(cin, nama);
+        while (nama.empty()) {
+            cout << "Nama tidak boleh kosong. Nama pemesan: ";
+            getline(cin, nama);
+        }
+        terisi[i] = true;
+        pemesan[i] = nama;
+        cetakTiket(nomor[i], pemesan[i], harga);
+    }
 }
 
-// Pengganti sementara (stub): cukup memberi tahu bahwa ia dipanggil.
+// Membatalkan pesanan kursi terisi agar kembali kosong.
 void batalkanTiket(bool terisi[], string pemesan[], int jumlah) {
-    cout << "[belum dirinci] batalkanTiket\n";
+    cout << "\n=== Membatalkan Tiket ===\n";
+    int nomor_kursi = bacaBulat("Nomor kursi yang dibatalkan", 1, jumlah);
+    int i = nomor_kursi - 1;
+
+    if (!terisi[i]) {
+        cout << "Kursi " << nomor_kursi << " tidak sedang dipesan.\n";
+    } else {
+        cout << "Pengembalian tiket untuk kursi " << nomor_kursi
+             << " dari " << pemesan[i] << " berhasil.\n";
+        terisi[i] = false;
+        pemesan[i] = "";
+    }
 }
 
 // Mencetak daftar kursi terisi beserta total pendapatan sesi.
@@ -111,5 +140,8 @@ int bacaBulat(string label, int bawah, int atas) {
 
 // Mencetak rincian bukti pemesanan satu tiket ke layar.
 void cetakTiket(int nomor_kursi, string nama_pemesan, int harga) {
-    cout << "[belum dirinci] cetakTiket\n";
+    cout << "\n=== Tiket Bioskop ===\n";
+    cout << "Kursi: " << nomor_kursi << "\n";
+    cout << "Pemesan: " << nama_pemesan << "\n";
+    cout << "Harga: Rp " << harga << "\n";
 }
