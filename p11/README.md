@@ -16,7 +16,7 @@ dan dijalankan pada berkas `tiket_bioskop.cpp`; yang berbeda hanya seberapa bany
 ## Yang dikumpulkan mahasiswa
 
 - **Nama:** Muhammad Nazmi Noor Abdhie
-- **NIM:** 2510010145
+- **NPM:** 2510010145
 - **Kelas:** 3B BJB
 
 Folder `p11` di repository `pt-2510010145` berisi `rancangan.md`, `tiket_bioskop.cpp`, `contoh_masukan.txt`, dan `README.md` ini.
