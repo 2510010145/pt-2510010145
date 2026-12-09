@@ -34,4 +34,6 @@ Folder `p12` di repository `pt-NPM` berisi `lab_rekursi.cpp`. Lihat Modul Pertem
 
 ## Deklarasi AI
 
-Tuliskan AI yang digunakan, prompt, dan umpan balik AI
+* **AI yang digunakan:** Google Gemini (Label AI 1 sesuai ketentuan modul).
+* **Prompt / Kegunaan:** Membantu menjelaskan konsep dan logika dasar rekursi (*base case*, *recursive case*, dan alur pemanggilan) yang diterapkan pada masing-masing fungsi (`pangkat`, `palindrom`, `hanoi`, dan `cariBiner`), memverifikasi struktur kode yang ditulis, serta mencocokkan format keluaran dan penyusunan `README.md`.
+* **Umpan balik AI & Pemeriksaan:** AI memberikan penjelasan mengenai cara kerja setiap fungsi beserta koreksi pada format teks keluaran `hanoi` agar sesuai dengan spesifikasi modul (`Langkah k: pindahkan cakram n dari X ke Y`). Seluruh kode telah dipahami alurnya, dikompilasi ulang dengan flag `-Wall -Wextra -Wpedantic` hingga bebas *warning* (0 *warning*), serta diuji menggunakan `./lab_rekursi < contoh_masukan.txt` untuk memastikan seluruh hasil sesuai.
