@@ -4,7 +4,7 @@ Folder kode Pertemuan 11 Pemrograman Terstruktur. Studi kasus: **Pemesanan Tiket
 dulu di dokumen (`rancangan.md`) lalu dibangun dalam tiga tahap. Ketiga tahap dibangun
 dan dijalankan pada berkas `tiket_bioskop.cpp`; yang berbeda hanya seberapa banyak fungsi yang sudah dirinci.
 
-## Isi
+## Isinya
 
 | Berkas | Kegunaan |
 |---|---|
