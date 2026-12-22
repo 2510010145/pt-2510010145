@@ -45,17 +45,16 @@ Gemini Advanced (Google AI).
 
 AI digunakan sebagai asisten kolaborasi belajar untuk:
 - memahami konsep perulangan bersarang (*nested loop*), kendali `break` dan `continue`, serta pemformatan keluaran menggunakan `<iomanip>`;
-- memberikan arahan dan contoh penyelesaian bagian TODO pada program SiNilai v0.5;
-- membantu memandu logika pembuatan penghitung huruf mutu, pencarian nilai tertinggi, dan diagram batang sebaran nilai;
-- membantu menelusuri penanganan *input buffer* (`cin.ignore`) serta memverifikasi hasil *build* dan pengujian program.
+- menelusuri dan memperbaiki kesalahan pada `sinilai_v05.cpp` berdasarkan umpan balik penilaian (pembacaan NPM sebelum nilai komponen, rumus skor akhir berbobot `0.10`, `0.45`, `0.25`, `0.20`, batas huruf mutu `B+`/`B`/`C+`/`C`, format sebaran, serta konsistensi kurung kurawal pada `if-else`);
+- memverifikasi hasil *build* dan pengujian program.
 
 ### Prompt yang digunakan
 
-Prompt yang diajukan berupa diskusi interaktif seputar sintaks C++, cara mengatasi kendala *input buffer*, penyelesaian TODO modul P06, serta penyesuaian struktur dokumentasi kode.
+Prompt yang diajukan berupa diskusi perbaikan bug berdasarkan rincian nilai Tugas 6, penyesuaian struktur kode dengan modul P06, serta verifikasi keluaran terhadap `contoh_masukan.txt`.
 
 ### Cara memeriksa hasil AI
 
-Saya menyusun dan mengompilasi program menggunakan `g++` dengan bendera `-std=c++20 -Wall -Wextra -Wpedantic -g` untuk memastikan tidak ada kesalahan maupun peringatan (*warning*). Selanjutnya, saya menjalankan program dengan masukan `contoh_masukan.txt` dan memvalidasi kesesuaian keluarannya dengan tabel kasus uji serta laporan kelas pada modul.
+Saya menyusun dan mengompilasi ulang program menggunakan `g++` dengan bendera `-std=c++20 -Wall -Wextra -Wpedantic -g` hingga bersih (`0 error`, `0 warning`). Selanjutnya, saya menjalankan program dengan masukan `contoh_masukan.txt` dan memvalidasi seluruh keluarannya terhadap tabel kasus uji serta laporan kelas pada modul.
 
-Hasil verifikasi menunjukkan jumlah mahasiswa sebanyak 6 orang, 4 lulus, 2 belum lulus, rata-rata kelas 64.66, mahasiswa dengan nilai tertinggi Dewi Lestari (90.00), serta sebaran huruf mutu yang akurat (A: 2, B: 1, C: 1, D: 1, E: 1).
+Hasil verifikasi menunjukkan enam baris mahasiswa tepat (`83.97`, `67.75`, `49.50`, `90.00`, `71.00`, `25.75`), jumlah mahasiswa `6`, `4` lulus, `2` belum lulus, rata-rata kelas `64.66`, tertinggi `Dewi Lestari (90.00)`, serta sebaran huruf mutu `A: 2, B: 1, C: 1, D: 1, E: 1`.
 
